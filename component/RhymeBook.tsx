@@ -1,10 +1,15 @@
-import { View, Text, Image, StyleSheet,  } from 'react-native';
+// @ts-nocheck
+import React from 'react';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'react-native';
 
 export default function RhymeBook() {
-    
+    const handleWatchVideo = () => {
+        // Replace with actual video URL when available
+        Linking.openURL('https://www.youtube.com/watch?v=exampleRhymeBook');
+    };
     return (
-        <View>
-            <Text style={styles.title}>Rhyme Book</Text>
+        <ScrollView contentContainerStyle={styles.container}>
+            <Text style={styles.title}>📖 Rhyme Book</Text>
             <Image source={require('../assets/rhyme-book.png')} style={styles.image} />
             <Text style={styles.description}>
                 In a garden green and bright,
@@ -27,27 +32,50 @@ export default function RhymeBook() {
                 The bug, the bee, the caterpillar small,
                 Having fun in the garden, that's all!
             </Text>
-        </View>
+            <TouchableOpacity style={styles.videoButton} onPress={handleWatchVideo}>
+                <Text style={styles.videoButtonText}>▶️ Watch Rhyme Video</Text>
+            </TouchableOpacity>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
+    container: {
+        flexGrow: 1,
+        backgroundColor: '#f9fbff',
+        alignItems: 'center',
+        padding: 20,
+    },
     title: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        marginVertical: 20,
+        fontSize: 28,
+        fontWeight: '700',
+        marginBottom: 20,
+        color: '#333',
     },
     image: {
         width: '100%',
         height: 350,
         resizeMode: 'cover',
         borderRadius: 10,
+        marginBottom: 20,
     },
     description: {
         fontSize: 16,
         textAlign: 'center',
-        marginHorizontal: 20,
-        marginTop: 10,
+        marginHorizontal: 10,
+        lineHeight: 24,
+        color: '#555',
+        marginBottom: 30,
+    },
+    videoButton: {
+        backgroundColor: '#4a90e2',
+        paddingVertical: 12,
+        paddingHorizontal: 30,
+        borderRadius: 25,
+    },
+    videoButtonText: {
+        color: '#fff',
+        fontSize: 18,
+        fontWeight: '600',
     },
 });
